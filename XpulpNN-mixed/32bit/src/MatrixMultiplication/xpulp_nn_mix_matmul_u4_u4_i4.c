@@ -18,7 +18,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 
 

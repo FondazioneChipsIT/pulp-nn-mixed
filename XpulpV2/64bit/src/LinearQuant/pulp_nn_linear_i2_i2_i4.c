@@ -17,7 +17,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 
 
@@ -48,7 +50,7 @@ void pulp_nn_linear_i2_i2_i4(
     uint16_t dim_vec_in = dim_vec >> 2;
     uint16_t dim_vec_wt = dim_vec >> 1;
 
-    int core_id = pi_core_id();
+    int core_id = get_core_id();
     int Log2Core = log2(NUM_CORES);
     int chunk = (num_o_neurons >> Log2Core) + ((num_o_neurons & (NUM_CORES-1))!=0);
     int neuron_left = 0;
@@ -221,5 +223,5 @@ void pulp_nn_linear_i2_i2_i4(
           }
         }
     }
-    pi_cl_team_barrier();
+    cluster_barrier();
 }

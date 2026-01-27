@@ -18,7 +18,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 
 
@@ -33,7 +35,7 @@ void __attribute__ ((noinline)) pulp_nn_add_u8_u8(
     uint16_t dim_im_in_y,
     uint16_t ch_im_in)
 {
-    int core_id = pi_core_id();
+    int core_id = get_core_id();
     int n_cores = NUM_CORES;
 
     if (dim_im_in_y < NUM_CORES)
@@ -87,5 +89,5 @@ void __attribute__ ((noinline)) pulp_nn_add_u8_u8(
         pOutBuffer++;
 
     }
-   pi_cl_team_barrier();
+   cluster_barrier();
 }

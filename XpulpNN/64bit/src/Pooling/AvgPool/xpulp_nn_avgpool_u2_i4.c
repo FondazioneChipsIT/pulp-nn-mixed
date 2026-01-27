@@ -16,7 +16,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 #include "pulp_nn_kernels.h"
 
@@ -46,7 +48,7 @@ void __attribute__ ((noinline))  xpulp_nn_avgpool_u2_i4(
 )
 {
   /* parallelization */
-  int core_id = pi_core_id();
+  int core_id = get_core_id();
   int n_cores = NUM_CORES;
   if (dim_im_out_y < NUM_CORES)
   {
@@ -136,5 +138,5 @@ void __attribute__ ((noinline))  xpulp_nn_avgpool_u2_i4(
             }
         }
     }
- pi_cl_team_barrier();
+ cluster_barrier();
 }

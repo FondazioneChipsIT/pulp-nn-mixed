@@ -17,7 +17,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 
 
@@ -49,7 +51,7 @@ void xpulp_nn_depthwise_i2_u2_i2(
                         uint8_t flag_relu,
                         uint8_t flag_batch_norm)
 {
-  uint8_t core_id = pi_core_id();
+  uint8_t core_id = get_core_id();
   uint8_t Log2Core = log2(NUM_CORES);
 
   uint16_t ch_out_r = ch_out >> 2;
@@ -768,5 +770,5 @@ void xpulp_nn_depthwise_i2_u2_i2(
     lambda1+=4;
     i_out_ch++;
   }
-  pi_cl_team_barrier();
+  cluster_barrier();
 }

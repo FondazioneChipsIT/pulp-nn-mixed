@@ -17,7 +17,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 #include "pulp_nn_kernels.h"
 
@@ -49,7 +51,7 @@ void __attribute__((noinline)) xpulp_nn_conv1d_u8_u4_i2_4x4(
   uint16_t ch_out_r = PACK_INT4_SIZE(ch_out);
   uint16_t dil = dilation_x - 1;
 
-  int core_id = pi_core_id();
+  int core_id = get_core_id();
   uint8_t * pIm2ColBase = pIm2ColBuffer + (4 * core_id * PACK_INT8_SIZE(ch_in) * dim_kernel_x);
   int i_out_x, i_ker_x;
   int Log2Core;
@@ -256,5 +258,5 @@ void __attribute__((noinline)) xpulp_nn_conv1d_u8_u4_i2_4x4(
     pOutBuffer+=(extra_chunk * (1 - section) * ch_out_r);
     pIm2Col = pIm2ColBase;
   }
-  pi_cl_team_barrier();
+  cluster_barrier();
 }
