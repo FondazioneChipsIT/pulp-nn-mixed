@@ -30,7 +30,17 @@ else:
 #ifndef __PULPNN_UTILS__
 #define __PULPNN_UTILS__
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#define cluster_barrier() pi_cl_team_barrier()
+#define get_core_id() pi_core_id()
+#else
+#include "archi/chips/opentitan-cluster/pulp.h"
+#define NULL ((void *)0)
+#define NUM_CORES ARCHI_CLUSTER_NB_PE
+#define get_core_id() runtime_core_id()
+#define cluster_barrier() synch_barrier()
+#endif
 
 #define bitext(x,size,off)                                      __builtin_pulp_bextract(x,size,off)
 #define bitextu(x,size,off)                                     __builtin_pulp_bextractu(x,size,off)

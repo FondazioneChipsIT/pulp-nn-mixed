@@ -54,7 +54,7 @@ void test()
   int8_t off4 = 4;
   int8_t off6 = 6;
 
-  if(pi_core_id()==0)
+  if(get_core_id()==0)
   {
 #ifdef PERFORMANCE
 #ifdef VERBOSE_PERF
@@ -280,7 +280,7 @@ void test()
 %endif
 %endif
   }
-  pi_cl_team_barrier();
+  cluster_barrier();
 
 #ifdef PERFORMANCE
 #ifdef VERBOSE_PERF
@@ -317,7 +317,7 @@ ${config.call}
   if( (k>=3 ))
   {
     pi_perf_stop();      
-    int cid = pi_core_id();   
+    int cid = get_core_id();
     if(k==3) printf("[%d] : num_cycles: %d\n",cid,pi_perf_read(PI_PERF_CYCLES) ); 
     if(k==4) printf("[%d] : num_instr_miss: %d\n",cid,pi_perf_read(PI_PERF_IMISS) ); 
     if(k==5) printf("[%d] : num_ext_load: %d\n",cid,pi_perf_read(PI_PERF_LD_EXT) ); 
@@ -332,7 +332,7 @@ ${config.call}
  }
 #else
   pi_perf_stop();          
-  int cid = pi_core_id();   
+  int cid = get_core_id();
   int perf_cyc =  pi_perf_read(PI_PERF_CYCLES);
 %if config.kernel.type == 'depthwise':
   int MACs = DIM_KERNEL_X * DIM_KERNEL_Y * DIM_IM_OUT_X * DIM_IM_OUT_Y * CH_IM_OUT;
@@ -359,10 +359,10 @@ ${config.call}
   }
 %endif
 #endif /* VERBOSE */
-  pi_cl_team_barrier();
+  cluster_barrier();
 #endif /* PERFORMANCE */
 #ifdef CHECK
-  if(pi_core_id()==0)
+  if(get_core_id()==0)
   {
 %if config.kernel.type == 'linear_no_quant':
     for (int i=0; i<CH_IM_OUT; i++)
@@ -463,7 +463,7 @@ ${config.call}
 %endif
 %endif
   }
-  pi_cl_team_barrier();
+  cluster_barrier();
 #endif /* CHECK */
 }
 

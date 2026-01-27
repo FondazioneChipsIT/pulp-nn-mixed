@@ -18,7 +18,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 <%
 act_prec = int(config.kernel.act_prec[0:2])
@@ -55,7 +57,7 @@ void __attribute__ ((noinline)) ${config.fn_name}(
   uint16_t  stride_x,
   uint16_t  stride_y)
 {
-  int core_id = pi_core_id();
+  int core_id = get_core_id();
   int n_cores = NUM_CORES;
   if (dim_im_in_y < NUM_CORES)
   {
@@ -114,7 +116,7 @@ void __attribute__ ((noinline)) ${config.fn_name}(
     }
   }
 
-  pi_cl_team_barrier();
+  cluster_barrier();
   if (dim_im_out_y < NUM_CORES)
   {
     n_cores = dim_im_out_y;
@@ -163,5 +165,5 @@ void __attribute__ ((noinline)) ${config.fn_name}(
       ${config.comp_and_replace_fn}(target, row_start, dim_im_out_x * ch_im_in_r);
     }
   }
-  pi_cl_team_barrier();
+  cluster_barrier();
 }

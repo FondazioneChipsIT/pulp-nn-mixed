@@ -17,7 +17,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 #include "pulp_nn_kernels.h"
 
@@ -66,7 +68,7 @@ void __attribute__((noinline)) ${config.fn_name}(
   uint16_t ch_out_r = PACK_INT${config.kernel.out_data_t}_SIZE(ch_out);
   uint16_t dil = dilation_x - 1;
 
-  int core_id = pi_core_id();
+  int core_id = get_core_id();
 %if config.kernel.matmul_fmt == '4x2':
   ${pt_in} * pIm2ColBase = pIm2ColBuffer + (2 * core_id * PACK_INT${config.max_precision}_SIZE(ch_in) * dim_kernel_x);
 %elif config.kernel.matmul_fmt == '4x4':
@@ -505,5 +507,5 @@ void __attribute__((noinline)) ${config.fn_name}(
     pOutBuffer+=(extra_chunk * (1 - section) * ch_out_r);
     pIm2Col = pIm2ColBase;
   }
-  pi_cl_team_barrier();
+  cluster_barrier();
 }

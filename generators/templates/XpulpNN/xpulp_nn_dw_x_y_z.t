@@ -17,7 +17,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 <%
 act_prec = int(config.kernel.act_prec[0:2])
@@ -67,7 +69,7 @@ void ${config.fn_name}(
                         uint8_t flag_relu,
                         uint8_t flag_batch_norm)
 {
-  uint8_t core_id = pi_core_id();
+  uint8_t core_id = get_core_id();
   uint8_t Log2Core = log2(NUM_CORES);
 
 %if config.kernel.out_data_t == 8:
@@ -1833,5 +1835,5 @@ void ${config.fn_name}(
   %endif
 %endif
   }
-  pi_cl_team_barrier();
+  cluster_barrier();
 }

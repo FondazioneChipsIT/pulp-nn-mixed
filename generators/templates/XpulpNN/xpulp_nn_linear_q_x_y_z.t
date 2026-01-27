@@ -17,7 +17,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 <%
 act_prec = int(config.kernel.act_prec[0:2])
@@ -71,7 +73,7 @@ void __attribute__((noinline)) ${config.fn_name}(
   uint16_t dim_vec_in = PACK_INT${config.kernel.in_data_t}_SIZE(dim_vec);
   uint16_t dim_vec_wt = PACK_INT${config.kernel.wt_data_t}_SIZE(dim_vec);
 
-  int core_id = pi_core_id();
+  int core_id = get_core_id();
   int Log2Core = log2(NUM_CORES);
   int chunk = (num_o_neurons >> Log2Core) + ((num_o_neurons & (NUM_CORES-1))!=0);
 %if config.kernel.out_data_t == 8:
@@ -659,5 +661,5 @@ void __attribute__((noinline)) ${config.fn_name}(
       }
     }
   }
-  pi_cl_team_barrier();
+  cluster_barrier();
 }

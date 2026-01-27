@@ -17,7 +17,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 
 <%
@@ -59,7 +61,7 @@ void __attribute__ ((noinline)) ${config.fn_name}(
     uint16_t ch_im_in,
     int      out_requant_flag)
 {
-    int core_id = pi_core_id();
+    int core_id = get_core_id();
     int n_cores = NUM_CORES;
 
     if (dim_im_in_y < NUM_CORES)
@@ -216,5 +218,5 @@ byte_chan_shift_out = int(np.log2(els_per_byte_out))
         pOutBuffer++;
     }
 %endif
-   pi_cl_team_barrier();
+   cluster_barrier();
 }

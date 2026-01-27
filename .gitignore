@@ -1,3 +1,9 @@
 __pycache__/
 test/
+XpulpNN/32bit
+XpulpNN/64bit
+XpulpNN-mixed/32bit
+XpulpNN-mixed/64bit
+XpulpV2/32bit
+XpulpV2/64bit
 **/gmon.out

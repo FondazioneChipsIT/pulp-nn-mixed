@@ -18,7 +18,9 @@
  * limitations under the License.
  */
 
+#ifndef USE_RUNTIME
 #include "pmsis.h"
+#endif
 #include "pulp_nn_utils.h"
 
 
@@ -40,7 +42,7 @@ void __attribute__ ((noinline)) ${config.fn_name}(
   uint16_t  stride_y)
 {
   /* parallelization */
-  int core_id = pi_core_id();
+  int core_id = get_core_id();
   int n_cores = NUM_CORES;
   int Log2Core = log2(n_cores);
   int chunck = (dim_im_in_y >> Log2Core) + (dim_im_in_y & (n_cores -1)!=0);
@@ -95,7 +97,7 @@ void __attribute__ ((noinline)) ${config.fn_name}(
   }
 
   /* synch barrier + parallelization for the second pooling phase */
-  pi_cl_team_barrier();
+  cluster_barrier();
   if (dim_im_out_y < NUM_CORES)
   {
     n_cores = dim_im_out_y;
@@ -145,5 +147,5 @@ void __attribute__ ((noinline)) ${config.fn_name}(
     }
   }
 
-  pi_cl_team_barrier();
+  cluster_barrier();
 }
